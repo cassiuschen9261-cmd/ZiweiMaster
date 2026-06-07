@@ -2,246 +2,414 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>紫微斗数 · 专业排盘</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Microsoft YaHei",sans-serif;background:#1a1410;color:#e8dcc4;padding:20px}
-h1{text-align:center;color:#c9a227;letter-spacing:0.3em;padding:20px 0}
-.row{max-width:1300px;margin:0 auto;display:flex;gap:20px;flex-wrap:wrap}
-.side{width:260px;background:#2a2018;border:1px solid #4a3c2a;border-radius:8px;padding:20px}
-.main{flex:1;min-width:500px;background:#2a2018;border:1px solid #4a3c2a;border-radius:8px;padding:20px}
-label{display:block;color:#c9a227;margin:8px 0 2px;font-size:.9em}
-input,select{width:100%;padding:7px;margin-bottom:4px;background:#1a1410;border:1px solid #4a3c2a;color:#e8dcc4;border-radius:4px}
-.btn{width:100%;padding:10px;margin-top:10px;background:#8b2500;color:#c9a227;border:1px solid #c9a227;border-radius:4px;cursor:pointer;letter-spacing:.2em}
+h1{text-align:center;color:#c9a227;letter-spacing:4px;padding:20px 0;font-weight:400}
+.row{max-width:1400px;margin:0 auto;display:flex;gap:20px;flex-wrap:wrap}
+.side{width:240px;background:#2a2018;border:1px solid #4a3c2a;border-radius:8px;padding:15px}
+.main{flex:1;min-width:400px;background:#2a2018;border:1px solid #4a3c2a;border-radius:8px;padding:15px}
+label{display:block;color:#c9a227;margin:8px 0 2px;font-size:13px}
+input,select{width:100%;padding:6px;margin-bottom:2px;background:#1a1410;border:1px solid #4a3c2a;color:#e8dcc4;border-radius:4px;font-size:14px}
+.btn{width:100%;padding:10px;margin-top:10px;background:#8b2500;color:#c9a227;border:1px solid #c9a227;border-radius:4px;cursor:pointer;font-size:16px;letter-spacing:4px}
 .btn:hover{background:#a03000}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;max-width:820px;margin:0 auto 20px;background:#4a3c2a}
-.cell{background:#1a1410;border:1px solid #4a3c2a;min-height:105px;padding:6px;font-size:.78em;cursor:pointer;transition:.15s}
-.cell:hover{box-shadow:inset 0 0 12px rgba(201,162,39,.2)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;max-width:800px;margin:0 auto 20px}
+.cell{background:#1a1410;border:1px solid #4a3c2a;min-height:100px;padding:6px;font-size:13px;cursor:pointer}
+.cell:hover{border-color:#c9a227}
 .cell .hd{display:flex;justify-content:space-between;border-bottom:1px solid #4a3c2a;padding-bottom:2px;margin-bottom:4px}
 .cell .nm{color:#c9a227;font-weight:700}
-.star{display:inline-block;margin:1px;padding:1px 3px;border-radius:2px;font-size:.82em}
-.star.mj{color:#fc0;font-weight:700}
-.star.mn{color:#8cf}
-.star.aj{color:#888}
-.star.lu{background:#800;color:#fff}
-.star.qu{background:#060;color:#fff}
-.star.ke{background:#008;color:#fff}
-.star.ji{background:#333;color:#f66}
-.center{grid-column:2/span2;grid-row:2/span2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:15px;background:#2a2018}
-.center .big{font-size:1.5em;color:#c9a227;margin-bottom:8px}
-.title{color:#c9a227;font-size:1.1em;text-align:center;margin-bottom:12px}
-.panel{margin-top:15px}
-.sec{background:#1a1410;border-radius:6px;padding:12px;margin-bottom:10px}
-.sec h3{color:#c9a227;margin-bottom:6px;font-size:1em}
-.sec p{font-size:.9em;line-height:1.8}
-.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:999;display:flex;align-items:center;justify-content:center}
+.d{margin-right:4px;padding:0 4px;border-radius:2px}
+.d.mj{color:#fc0}
+.d.mn{color:#8cf}
+.d.lu{background:#800;color:#fff}
+.d.qu{background:#060;color:#fff}
+.d.ke{background:#008;color:#fff}
+.d.ji{background:#333;color:#f66}
+.center{grid-column:2/span2;grid-row:2/span2;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:15px;background:#2a2018}
+.center .big{font-size:22px;color:#c9a227;margin-bottom:8px}
+.title{color:#c9a227;font-size:18px;text-align:center;margin-bottom:15px}
+.panel{background:#1a1410;border-radius:6px;padding:12px;margin-top:15px}
+.pt{display:inline-block;margin:3px;padding:4px 8px;background:rgba(201,162,39,0.12);border:1px solid #c9a227;border-radius:4px;font-size:13px}
+.loading{text-align:center;padding:50px;color:#888}
+.error{color:#f66;padding:12px;background:rgba(139,0,0,0.2);border-radius:6px}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:999;display:flex;align-items:center;justify-content:center}
 .modal-box{background:#2a2018;border:2px solid #c9a227;border-radius:8px;max-width:680px;max-height:85vh;overflow-y:auto;padding:25px;margin:20px;width:90%}
 .modal-box h2{color:#c9a227;margin-bottom:12px}
-.close{float:right;background:0 0;border:none;color:#c9a227;font-size:1.8em;cursor:pointer}
-.tag{display:inline-block;margin:2px 4px;padding:2px 8px;background:rgba(201,162,39,.12);border:1px solid #c9a227;border-radius:3px;font-size:.9em}
-.db{border-left:3px solid #c9a227;padding:8px 15px;margin:8px 0;background:#1a1410;white-space:pre-wrap;line-height:1.8;font-size:.9em}
-.loading{text-align:center;padding:40px;color:#888}
-.error{color:#f66;padding:12px;background:rgba(139,0,0,.2);border-radius:6px}
-.sub{display:flex;gap:4px;margin-top:4px}
-.sub input{flex:1}
+.modal .x{float:right;background:0 0;border:none;color:#c9a227;font-size:28px;cursor:pointer}
+.db{border-left:3px solid #c9a227;padding:8px 15px;margin:8px 0;background:#1a1410;white-space:pre-wrap;line-height:1.8;font-size:13px}
+hr{border-color:#4a3c2a;margin:10px 0}
+.flex{display:flex;gap:4px}
+.flex input{flex:1}
 </style>
 </head>
 <body>
 <h1>紫 微 斗 数</h1>
 <div class="row">
-<div class="side">
-<label>✧ 出生信息</label>
-<select id="bt"><option value="solar">阳历</option><option value="lunar">农历</option></select>
-<div class="sub">
-<input type="number" id="yr" value="1990" placeholder="年">
-<input type="number" id="mo" value="1" placeholder="月">
-<input type="number" id="dy" value="1" placeholder="日">
-</div>
-<select id="hr"><option value="0">早子</option><option value="1">丑</option><option value="2">寅</option><option value="3">卯</option><option value="4">辰</option><option value="5">巳</option><option value="6" selected>午</option><option value="7">未</option><option value="8">申</option><option value="9">酉</option><option value="10">戌</option><option value="11">亥</option><option value="12">晚子</option></select>
-<select id="gd"><option value="男">男</option><option value="女">女</option></select>
+<div class="side" id="sidebar">
+  <label>历法</label>
+  <select id="s_bt"><option value="solar">阳历</option><option value="lunar">农历</option></select>
+  <div class="flex">
+    <input type="number" id="s_yr" value="1990" placeholder="年">
+    <input type="number" id="s_mo" value="1" placeholder="月">
+    <input type="number" id="s_dy" value="1" placeholder="日">
+  </div>
+  <select id="s_hr">
+    <option value="0">早子</option><option value="1">丑</option><option value="2">寅</option>
+    <option value="3">卯</option><option value="4">辰</option><option value="5">巳</option>
+    <option value="6" selected>午</option><option value="7">未</option><option value="8">申</option>
+    <option value="9">酉</option><option value="10">戌</option><option value="11">亥</option>
+    <option value="12">晚子</option>
+  </select>
+  <select id="s_gd"><option value="男">男</option><option value="女">女</option></select>
 
-<label>📍 经纬度（真太阳时）</label>
-<div class="sub">
-<input type="number" id="lat" placeholder="纬度" step="any">
-<input type="number" id="lng" placeholder="经度" step="any">
-</div>
+  <label>排盘模式</label>
+  <select id="s_mode"><option value="standard">传统三合派</option><option value="tianji">倪海厦天纪派</option></select>
 
-<label>🎯 排盘模式</label>
-<select id="mode"><option value="standard">传统三合派</option><option value="tianji">倪海厦天纪派</option></select>
+  <label>真太阳时(经度)</label>
+  <input type="number" id="s_lng" placeholder="如 121.5(上海)" step="any">
 
-<label>👤 名人命盘</label>
-<select id="famous"><option value="">— 选择 —</option></select>
+  <label>名人命盘</label>
+  <select id="s_famous"><option value="">— 选择 —</option></select>
 
-<button class="btn" id="btnChart">☰ 排 出 命 盘</button>
+  <button class="btn" id="btn_go">排 出 命 盘</button>
 
-<label>📅 流年查询</label>
-<div class="sub">
-<input type="number" id="fy" value="2026">
-<button class="btn" style="flex:1;padding:6px;font-size:.85em" id="btnFortune">查询</button>
-</div>
-<div id="fortune" style="font-size:.82em;color:#aaa;margin-top:4px"></div>
+  <label>流年查询</label>
+  <div class="flex">
+    <input type="number" id="s_fy" value="2026">
+    <button class="btn" id="btn_ft" style="flex:1;padding:6px;font-size:14px;letter-spacing:0">查询</button>
+  </div>
+  <div id="ft_result" style="font-size:12px;color:#aaa;margin-top:4px"></div>
 
-<div style="display:flex;gap:4px;margin-top:10px">
-<button class="btn" style="flex:1;padding:6px" id="btnExport">📥 导出</button>
-<button class="btn" style="flex:1;padding:6px" id="btnSave">💾 收藏</button>
+  <div class="flex" style="margin-top:10px">
+    <button class="btn" id="btn_exp" style="flex:1;padding:6px;font-size:14px;letter-spacing:0">📥导出</button>
+    <button class="btn" id="btn_save" style="flex:1;padding:6px;font-size:14px;letter-spacing:0">💾收藏</button>
+  </div>
+  <div id="history" style="font-size:12px;color:#666;margin-top:8px;max-height:130px;overflow-y:auto"></div>
 </div>
-<div id="history" style="font-size:.78em;color:#888;margin-top:8px;max-height:150px;overflow-y:auto"></div>
+<div class="main" id="main"><div class="loading">填写信息后点"排出命盘"<br>可选名人快速体验</div></div>
 </div>
-<div class="main" id="main"><div class="loading">填写信息后点击"排出命盘"<br><span style="color:#666;font-size:.85em">可先选择名人快速体验</span></div></div>
-</div>
-<div id="modal" style="display:none"></div>
 
 <script>
-var CHART=null,POS={si:[0,0],wu:[0,1],hai:[0,2],wei:[0,3],chen:[1,0],shen:[1,3],mao:[2,0],you:[2,3],yin:[3,0],chou:[3,1],xu:[3,2],zi:[3,3]},BC={zi:"子",chou:"丑",yin:"寅",mao:"卯",chen:"辰",si:"巳",wu:"午",wei:"未",shen:"申",you:"酉",xu:"戌",hai:"亥"},BRS=["si","wu","hai","wei","chen","shen","mao","you","yin","chou","xu","zi"];
+// ---- 全局变量 ----
+var CHART = null;
 
-function btn(id,fn){var e=document.getElementById(id);if(e)e.onclick=fn}
-function $(id){return document.getElementById(id)}
+// ---- 工具 ----
+function $(id) { return document.getElementById(id); }
+function id(id, fn) { var e = $(id); if (e) e.onclick = fn; }
 
-btn("btnChart",doChart);
-btn("btnFortune",queryFortune);
-btn("btnExport",exportJSON);
-btn("btnSave",saveChart);
+// ---- 按钮绑定 ----
+id("btn_go", doChart);
+id("btn_ft", queryFortune);
+id("btn_exp", exportChart);
+id("btn_save", saveChart);
 
-// 排盘
-function doChart(){
-  var btn=$("btnChart");btn.disabled=true;btn.textContent="排盘中...";
-  $("main").innerHTML='<div class="loading">正在排盘...</div>';
-  var d={birth_type:$("bt").value,year:+$("yr").value,month:+$("mo").value,day:+$("dy").value,hour:+$("hr").value,gender:$("gd").value,latitude:$("lat").value?+$("lat").value:null,longitude:$("lng").value?+$("lng").value:null};
-  fetch("/api/chart",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
-    if(!j.success)throw new Error(j.error||"失败");
-    CHART=j;renderChart(j);
-  }).catch(function(e){$("main").innerHTML='<div class="error">'+e.message+'</div>'}).then(function(){btn.disabled=false;btn.textContent="☰ 排 出 命 盘"});
-}
+// ---- 排盘核心 ----
+function doChart() {
+  var btn = $("btn_go");
+  btn.disabled = true;
+  btn.textContent = "排盘中...";
+  
+  var data = {
+    birth_type: $("s_bt").value,
+    year: Number($("s_yr").value),
+    month: Number($("s_mo").value),
+    day: Number($("s_dy").value),
+    hour: Number($("s_hr").value),
+    gender: $("s_gd").value,
+    mode: $("s_mode").value,
+    longitude: $("s_lng").value ? Number($("s_lng").value) : null
+  };
 
-// 渲染盘面
-function renderChart(d){
-  var h='<div class="title">'+d.zodiac+' · '+d.five_elements+' · '+d.solar_date+'</div><div class="grid">',m={};
-  for(var i=0;i<d.palaces.length;i++)m[d.palaces[i].branch]=d.palaces[i];
-  for(var k=0;k<BRS.length;k++){
-    var p=m[BC[BRS[k]]];if(!p)continue;
-    h+='<div class="cell" data-p="'+p.name+'" style="grid-row:'+(POS[BRS[k]][0]+1)+';grid-column:'+(POS[BRS[k]][1]+1)+'"><div class="hd"><span class="nm">'+p.name+'</span><span>'+p.branch+'</span></div>';
-    for(var i=0;i<(p.major_stars||[]).length;i++){
-      var s=p.major_stars[i],c="star mj";
-      if(s.mutagen=="禄")c+=" lu";if(s.mutagen=="权")c+=" qu";if(s.mutagen=="科")c+=" ke";if(s.mutagen=="忌")c+=" ji";
-      h+='<span class="'+c+'">'+s.name+(s.brightness?'('+s.brightness+')':'')+'</span>';
-    }
-    for(var i=0;i<(p.minor_stars||[]).length;i++)h+='<span class="star mn">'+p.minor_stars[i].name+'</span>';
-    h+='</div>';
-  }
-  h+='<div class="center"><div class="big">'+d.five_elements+'</div><div>生肖:'+d.zodiac+' 命宫:'+d.soul_branch+' 身宫:'+d.body_branch+'<br>命主:'+d.soul+' 身主:'+d.body+'<br>阳历:'+d.solar_date+' 农历:'+d.lunar_date+(d.adjusted_time?'<br>📍真太阳时:'+d.adjusted_time:'')+'</div></div></div><div class="panel" id="interp">解读加载中...</div>';
-  $("main").innerHTML=h;
-  loadInterp(d);
-  // 绑定宫位点击
-  document.querySelectorAll(".cell[data-p]").forEach(function(el){el.onclick=function(){showModal(this.getAttribute("data-p"))}});
-}
-
-// 解读
-function loadInterp(d){
-  fetch("/api/interpret",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chart_data:d})}).then(function(r){return r.json()}).then(function(j){
-    if(!j.success){$("interp").innerHTML='<div class="error">解读失败</div>';return;}
-    var ip=j.interpretation,h='';
-    for(var i=0;i<(ip.palace_interps||[]).length;i++){
-      var pi=ip.palace_interps[i];
-      h+='<div class="sec"><h3>'+pi.title+'</h3><p>'+pi.content.replace(/\n/g,'<br>')+'</p></div>';
-    }
-    if(ip.four_hua&&ip.four_hua.length>0){
-      h+='<div class="sec"><h3>生年四化</h3>';
-      for(var i=0;i<ip.four_hua.length;i++)h+='<span class="tag"><b>'+ip.four_hua[i].type+'</b> '+ip.four_hua[i].star+'</span> ';
-      h+='</div>';
-    }
-    if(ip.patterns&&ip.patterns.length>0){
-      h+='<div class="sec"><h3>格局</h3>';
-      for(var i=0;i<ip.patterns.length;i++)h+='<div><span class="tag">'+ip.patterns[i].name+'</span> '+ip.patterns[i].content+'</div>';
-      h+='</div>';
-    }
-    $("interp").innerHTML=h||'<div class="sec">解读完成</div>';
-  }).catch(function(e){$("interp").innerHTML='<div class="error">解读失败:'+e.message+'</div>'});
-}
-
-// 弹窗
-function showModal(pn){
-  if(!CHART)return;
-  var p=null;for(var i=0;i<CHART.palaces.length;i++){if(CHART.palaces[i].name==pn){p=CHART.palaces[i];break}}if(!p)return;
-  var stars=p.major_stars||[],h='<div class="modal" onclick="closeModal()"><div class="modal-box" onclick="event.stopPropagation()"><button class="close" onclick="closeModal()">×</button><h2>'+pn+' · '+p.branch+'宫</h2>';
-  if(stars.length>0){h+='<p><b>主星:</b> ';for(var i=0;i<stars.length;i++)h+='<span class="tag">'+stars[i].name+'</span> ';h+='</p>'}
-  h+='<div id="dbOut"></div></div></div>';
-  var div=document.createElement("div");div.innerHTML=h;$("modal").innerHTML=div.innerHTML;$("modal").style.display="block";
-  if(stars.length==0){$("dbOut").innerHTML='<p style="color:#888;padding:10px">此宫无主星</p>';return}
-  var htmls=[],done=0;
-  for(var i=0;i<stars.length;i++){
-    (function(sn){
-      fetch("/api/interpret_db/"+encodeURIComponent(sn)+"/"+encodeURIComponent(pn)).then(function(r){return r.json()}).then(function(j){
-        done++;if(j&&j.success)htmls.push('<div class="db">'+j.content.replace(/\n/g,'<br>')+'</div>');
-        if(done>=stars.length){var e=$("dbOut");if(e)e.innerHTML=htmls.join("")||'<p style="color:#888">暂无解读</p>'}
-      }).catch(function(){done++});
-    })(stars[i].name);
-  }
-}
-
-function closeModal(){$("modal").style.display="none";$("modal").innerHTML=""}
-
-// 流年
-function queryFortune(){
-  var y=+$("fy").value;if(!y||!CHART){$("fortune").textContent="请先排盘";return}
-  fetch("/api/fortune",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chart_data:CHART,year:y})}).then(function(r){return r.json()}).then(function(j){
-    if(!j.success){$("fortune").textContent="失败:"+j.error;return}
-    var t=y+"年: ";if(j.decade&&!j.decade.error)t+="大限:"+j.decade.age_range+"("+j.decade.palace+") ";if(j.yearly&&!j.yearly.error)t+="流年:"+j.yearly.age+"岁("+j.yearly.palace+")";
-    $("fortune").textContent=t;
-  }).catch(function(e){$("fortune").textContent="失败:"+e.message});
-}
-
-// 导出
-function exportJSON(){
-  if(!CHART){alert("请先排盘");return}
-  var b=new Blob([JSON.stringify(CHART,null,2)],{type:"application/json"}),a=document.createElement("a");
-  a.href=URL.createObjectURL(b);a.download=(CHART.zodiac||"chart")+"_"+new Date().toISOString().slice(0,10)+".json";a.click();
-}
-
-// 收藏
-function saveChart(){
-  if(!CHART){alert("请先排盘");return}
-  var h=JSON.parse(localStorage.getItem("zw_hist")||"[]");
-  h.push({t:new Date().toLocaleString(),d:CHART.solar_date,data:CHART});
-  if(h.length>20)h=h.slice(-20);
-  localStorage.setItem("zw_hist",JSON.stringify(h));
-  showHistory();
-}
-
-function showHistory(){
-  var h=JSON.parse(localStorage.getItem("zw_hist")||"[]"),html="";
-  for(var i=h.length-1;i>=0;i--)html+='<div style="cursor:pointer;padding:2px;border-bottom:1px solid #333" onclick="loadHist('+i+')">'+h[i].t+" "+h[i].d+"</div>";
-  $("history").innerHTML=html||'<div>暂无收藏</div>';
-}
-
-function loadHist(i){
-  var h=JSON.parse(localStorage.getItem("zw_hist")||"[]");
-  if(h[i]){CHART=h[i].data;renderChart(CHART)}
-}
-
-// 名人
-function loadFamous(){
-  fetch("/api/famous").then(function(r){return r.json()}).then(function(j){
-    if(!j.success)return;
-    var sel=$("famous"),cats={};
-    for(var i=0;i<j.data.length;i++){if(!cats[j.data[i].cat])cats[j.data[i].cat]=[];cats[j.data[i].cat].push(j.data[i])}
-    sel.innerHTML='<option value="">— 选择名人 —</option>';
-    for(var c in cats){
-      var g=document.createElement("optgroup");g.label=c;
-      for(var i=0;i<cats[c].length;i++){
-        var o=document.createElement("option");o.value=cats[c][i].y+","+cats[c][i].m+","+cats[c][i].d+","+cats[c][i].h+","+cats[c][i].g;o.textContent=cats[c][i].name;
-        g.appendChild(o);
-      }
-      sel.appendChild(g);
-    }
-    sel.onchange=function(){
-      var v=sel.value;if(!v)return;
-      var a=v.split(",");if(a.length>=5){$("bt").value="solar";$("yr").value=a[0];$("mo").value=a[1];$("dy").value=a[2];$("hr").value=a[3];$("gd").value=a[4]=="女"?"女":"男";doChart()}
-    };
+  fetch("/api/chart", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(j) {
+    if (!j.success) throw new Error(j.error || "排盘失败");
+    CHART = j;
+    renderChart(j);
+  })
+  .catch(function(e) {
+    $("main").innerHTML = '<div class="error">错误: ' + e.message + '</div>';
+  })
+  .then(function() {
+    btn.disabled = false;
+    btn.textContent = "排 出 命 盘";
   });
 }
 
-showHistory();loadFamous();
+// ---- 渲染盘面 ----
+var POS = {
+  si:[0,0], wu:[0,1], hai:[0,2], wei:[0,3],
+  chen:[1,0], shen:[1,3],
+  mao:[2,0], you:[2,3],
+  yin:[3,0], chou:[3,1], xu:[3,2], zi:[3,3]
+};
+var BRN = {
+  zi:"子", chou:"丑", yin:"寅", mao:"卯", chen:"辰", si:"巳",
+  wu:"午", wei:"未", shen:"申", you:"酉", xu:"戌", hai:"亥"
+};
+var BRK = ["si","wu","hai","wei","chen","shen","mao","you","yin","chou","xu","zi"];
+
+function renderChart(d) {
+  var map = {};
+  for (var i = 0; i < d.palaces.length; i++) {
+    map[d.palaces[i].branch] = d.palaces[i];
+  }
+
+  var h = '<div class="title">' + d.zodiac + ' · ' + d.five_elements + ' · ' + d.solar_date + '</div>';
+  h += '<div class="grid">';
+
+  for (var k = 0; k < BRK.length; k++) {
+    var key = BRK[k];
+    var pos = POS[key];
+    var p = map[BRN[key]];
+    if (!p) continue;
+
+    h += '<div class="cell" data-pn="' + p.name + '" style="grid-row:' + (pos[0]+1) + ';grid-column:' + (pos[1]+1) + '">';
+    h += '<div class="hd"><span class="nm">' + p.name + '</span><span>' + p.branch + '</span></div>';
+
+    var stars = p.major_stars || [];
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var cls = "d mj";
+      if (s.mutagen == "禄") cls += " lu";
+      if (s.mutagen == "权") cls += " qu";
+      if (s.mutagen == "科") cls += " ke";
+      if (s.mutagen == "忌") cls += " ji";
+      h += '<span class="' + cls + '">' + s.name;
+      if (s.brightness) h += '(' + s.brightness + ')';
+      h += '</span>';
+    }
+
+    var minor = p.minor_stars || [];
+    for (var i = 0; i < minor.length; i++) {
+      h += '<span class="d mn">' + minor[i].name + '</span>';
+    }
+
+    h += '</div>';
+  }
+
+  var adj = d.adjusted_time ? '<br>📍真太阳时:' + d.adjusted_time : '';
+  h += '<div class="center"><div class="big">' + d.five_elements + '</div>';
+  h += '生肖:' + d.zodiac + ' 命宫:' + d.soul_branch + ' 身宫:' + d.body_branch;
+  h += '<br>命主:' + d.soul + ' 身主:' + d.body;
+  h += '<br>阳历:' + d.solar_date + ' 农历:' + d.lunar_date + adj;
+  h += '</div></div>';
+
+  h += '<div class="panel" id="interp">解读加载中...</div>';
+
+  $("main").innerHTML = h;
+  loadInterp(d);
+}
+
+// ---- 点击宫位弹窗（事件委托） ----
+$("main").onclick = function(e) {
+  var el = e.target;
+  while (el && el !== this) {
+    if (el.classList && el.classList.contains("cell") && el.getAttribute("data-pn")) {
+      showModal(el.getAttribute("data-pn"));
+      return;
+    }
+    el = el.parentElement;
+  }
+};
+
+// ---- 解读 ----
+function loadInterp(d) {
+  fetch("/api/interpret", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({chart_data: d})
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(j) {
+    if (!j.success) { $("interp").innerHTML = '<div class="error">解读失败</div>'; return; }
+    var ip = j.interpretation;
+    var h = '';
+    for (var i = 0; i < (ip.palace_interps || []).length; i++) {
+      var pi = ip.palace_interps[i];
+      h += '<h3 style="color:#c9a227;margin:10px 0 5px;font-size:15px">' + pi.title + '</h3>';
+      h += '<p style="line-height:1.8;font-size:13px;white-space:pre-wrap">' + pi.content.replace(/\\n/g, '<br>') + '</p>';
+      if (i < ip.palace_interps.length - 1) h += '<hr>';
+    }
+    if (ip.four_hua && ip.four_hua.length > 0) {
+      h += '<hr><p><b>生年四化:</b> ';
+      for (var i = 0; i < ip.four_hua.length; i++) {
+        h += '<span class="pt"><b>' + ip.four_hua[i].type + '</b> ' + ip.four_hua[i].star + '</span> ';
+      }
+      h += '</p>';
+    }
+    if (ip.patterns && ip.patterns.length > 0) {
+      h += '<hr><p><b>格局:</b><br>';
+      for (var i = 0; i < ip.patterns.length; i++) {
+        h += '<span class="pt">' + ip.patterns[i].name + '</span> ';
+      }
+      h += '</p>';
+    }
+    $("interp").innerHTML = h || '<div class="panel">解读完成</div>';
+  })
+  .catch(function(e) { $("interp").innerHTML = '<div class="error">解读失败:' + e.message + '</div>'; });
+}
+
+// ---- 弹窗 ----
+function showModal(pn) {
+  if (!CHART) return;
+  var p = null;
+  for (var i = 0; i < CHART.palaces.length; i++) {
+    if (CHART.palaces[i].name == pn) { p = CHART.palaces[i]; break; }
+  }
+  if (!p) return;
+
+  var stars = p.major_stars || [];
+  if (stars.length == 0) {
+    alert("此宫无主星");
+    return;
+  }
+
+  var div = document.createElement("div");
+  div.className = "modal";
+  div.onclick = function() { document.body.removeChild(div); };
+  
+  var h = '<div class="modal-box" onclick="event.stopPropagation()">';
+  h += '<button class="x" onclick="document.body.removeChild(this.parentElement.parentElement)">x</button>';
+  h += '<h2>' + pn + ' · ' + p.branch + '宫</h2>';
+  h += '<p><b>主星:</b> ';
+  for (var i = 0; i < stars.length; i++) {
+    h += '<span class="pt">' + stars[i].name + '</span> ';
+  }
+  h += '</p><hr>';
+
+  for (var i = 0; i < stars.length; i++) {
+    h += '<div id="db_' + i + '" class="db">加载中...</div>';
+  }
+  h += '</div>';
+  div.innerHTML = h;
+  document.body.appendChild(div);
+
+  for (var i = 0; i < stars.length; i++) {
+    (function(sn, idx) {
+      fetch("/api/interpret_db/" + encodeURIComponent(sn) + "/" + encodeURIComponent(pn))
+        .then(function(r) { return r.json(); })
+        .then(function(j) {
+          var el = document.getElementById("db_" + idx);
+          if (el) {
+            if (j && j.success) el.innerHTML = j.content.replace(/\\n/g, '<br>');
+            else el.innerHTML = '(暂无解读)';
+          }
+        })
+        .catch(function() {
+          var el = document.getElementById("db_" + idx);
+          if (el) el.innerHTML = '(加载失败)';
+        });
+    })(stars[i].name, i);
+  }
+}
+
+// ---- 流年 ----
+function queryFortune() {
+  var y = Number($("s_fy").value);
+  if (!y || !CHART) { $("ft_result").textContent = "请先排盘"; return; }
+  fetch("/api/fortune", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({chart_data: CHART, year: y})
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(j) {
+    if (!j.success) { $("ft_result").textContent = "失败:" + j.error; return; }
+    var t = y + "年: ";
+    if (j.decade && !j.decade.error) t += "大限:" + j.decade.age_range + "(" + j.decade.palace + ")  ";
+    if (j.yearly && !j.yearly.error) t += "流年:" + j.yearly.age + "岁(" + j.yearly.palace + ")";
+    $("ft_result").textContent = t;
+  })
+  .catch(function(e) { $("ft_result").textContent = "失败:" + e.message; });
+}
+
+// ---- 导出 ----
+function exportChart() {
+  if (!CHART) { alert("请先排盘"); return; }
+  var b = new Blob([JSON.stringify(CHART, null, 2)], {type: "application/json"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(b);
+  a.download = (CHART.zodiac || "chart") + "_" + CHART.solar_date + ".json";
+  a.click();
+}
+
+// ---- 收藏 ----
+function saveChart() {
+  if (!CHART) { alert("请先排盘"); return; }
+  var h = JSON.parse(localStorage.getItem("zw_h") || "[]");
+  h.push({t: new Date().toLocaleString(), d: CHART.solar_date, data: CHART});
+  if (h.length > 20) h = h.slice(-20);
+  localStorage.setItem("zw_h", JSON.stringify(h));
+  showHistory();
+}
+
+function showHistory() {
+  var h = JSON.parse(localStorage.getItem("zw_h") || "[]");
+  var html = "";
+  for (var i = h.length - 1; i >= 0; i--) {
+    html += '<div style="cursor:pointer;padding:3px;border-bottom:1px solid #333" onclick="loadHist(' + i + ')">' + h[i].t + " " + h[i].d + "</div>";
+  }
+  $("history").innerHTML = html || '<div>暂无收藏</div>';
+}
+
+function loadHist(i) {
+  var h = JSON.parse(localStorage.getItem("zw_h") || "[]");
+  if (h[i]) { CHART = h[i].data; renderChart(CHART); }
+}
+
+// ---- 名人 ----
+function loadFamous() {
+  fetch("/api/famous")
+    .then(function(r) { return r.json(); })
+    .then(function(j) {
+      if (!j.success || !j.data) return;
+      var sel = $("s_famous");
+      var cats = {};
+      for (var i = 0; i < j.data.length; i++) {
+        if (!cats[j.data[i].cat]) cats[j.data[i].cat] = [];
+        cats[j.data[i].cat].push(j.data[i]);
+      }
+      sel.innerHTML = '<option value="">-- 选择名人 --</option>';
+      var catList = Object.keys(cats).sort();
+      for (var c = 0; c < catList.length; c++) {
+        var g = document.createElement("optgroup");
+        g.label = catList[c];
+        var list = cats[catList[c]];
+        for (var i = 0; i < list.length; i++) {
+          var o = document.createElement("option");
+          o.value = list[i].y + "," + list[i].m + "," + list[i].d + "," + list[i].h + "," + list[i].g;
+          o.textContent = list[i].name + " - " + list[i].desc;
+          g.appendChild(o);
+        }
+        sel.appendChild(g);
+      }
+      sel.onchange = function() {
+        var v = sel.value;
+        if (!v) return;
+        var a = v.split(",");
+        if (a.length >= 5) {
+          $("s_bt").value = "solar";
+          $("s_yr").value = a[0];
+          $("s_mo").value = a[1];
+          $("s_dy").value = a[2];
+          $("s_hr").value = a[3];
+          $("s_gd").value = (a[4] == "女") ? "女" : "男";
+          doChart();
+        }
+      };
+    });
+}
+
+// ---- 初始化 ----
+showHistory();
+loadFamous();
 </script>
 </body>
 </html>
