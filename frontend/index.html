@@ -51,12 +51,162 @@ input,select{width:100%;padding:8px;background:#1a1410;border:1px solid #4a3c2a;
 <label id="lblYr">出生年（公元）</label><input type="number" id="yr" value="1990">
 <label id="lblMo">月</label><input type="number" id="mo" value="1" min="1" max="12">
 <label id="lblDy">日</label><input type="number" id="dy" value="1" min="1" max="31">
-<div style="font-size:0.75em;color:#888;margin-top:4px" id="dateHint">阳历日期，如 1990-1-1</div>
+<div style="font-size:0.75em;color:#888;margin-top:4px" id="dateHint">阳历日期，如 1990-1-1
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>
 <label>时辰</label><select id="hr"><option value="0">早子</option><option value="1">丑</option><option value="2">寅</option><option value="3">卯</option><option value="4">辰</option><option value="5">巳</option><option value="6" selected>午</option><option value="7">未</option><option value="8">申</option><option value="9">酉</option><option value="10">戌</option><option value="11">亥</option><option value="12">晚子</option></select>
 <label>性别</label><select id="gd"><option value="男">男</option><option value="女">女</option></select>
 <button class="btn" id="doBtn">排出命盘</button>
+
 </div>
-<div class="main" id="main"><div class="loading">请填写后点击"排出命盘"</div></div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>
+<div class="main" id="main"><div class="loading">请填写后点击"排出命盘"
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>
+
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
 </div>
 
 <script>
@@ -77,7 +227,37 @@ function doChart() {
   var btn = document.getElementById("doBtn");
   btn.disabled = true;
   btn.textContent = "排盘中...";
-  document.getElementById("main").innerHTML = '<div class="loading">正在排盘...</div>';
+  document.getElementById("main").innerHTML = '<div class="loading">正在排盘...
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
 
   var data = {
     birth_type: document.getElementById("bt").value,
@@ -100,7 +280,37 @@ function doChart() {
     renderChart(j);
   })
   .catch(function(e){
-    document.getElementById("main").innerHTML = '<div class="error">错误:' + e.message + '</div>';
+    document.getElementById("main").innerHTML = '<div class="error">错误:' + e.message + '
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
   })
   .then(function(){
     btn.disabled = false;
@@ -110,7 +320,37 @@ function doChart() {
 
 // 渲染盘面
 function renderChart(d) {
-  var h = '<div class="title">' + d.zodiac + '年 · ' + d.five_elements + ' · ' + d.solar_date + '</div>';
+  var h = '<div class="title">' + d.zodiac + '年 · ' + d.five_elements + ' · ' + d.solar_date + '
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
   h += '<div class="grid">';
 
   // 构造宫位查找表
@@ -129,7 +369,37 @@ function renderChart(d) {
     if (!p) continue;
 
     h += '<div class="cell" style="grid-row:' + (pos[0]+1) + ';grid-column:' + (pos[1]+1) + '" data-palace="' + p.name + '">';
-    h += '<div class="hd"><span class="nm">' + p.name + '</span><span>' + p.branch + '</span></div>';
+    h += '<div class="hd"><span class="nm">' + p.name + '</span><span>' + p.branch + '</span>
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
     for (var i = 0; i < (p.major_stars||[]).length; i++) {
       var s = p.major_stars[i];
       var sc = 'st mj';
@@ -142,12 +412,192 @@ function renderChart(d) {
     for (var i = 0; i < (p.minor_stars||[]).length; i++) {
       h += '<span class="st mn">' + p.minor_stars[i].name + '</span>';
     }
-    h += '</div>';
+    h += '
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
   }
 
-  h += '<div class="center"><div class="fe">' + d.five_elements + '</div><div>生肖:' + d.zodiac + '<br>命宫:' + d.soul_branch + ' 身宫:' + d.body_branch + '<br>阳历:' + d.solar_date + '<br>农历:' + d.lunar_date + '</div></div>';
-  h += '</div>';
-  h += '<div id="interpPanel">解读加载中...</div>';
+  h += '<div class="center"><div class="fe">' + d.five_elements + '
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div><div>生肖:' + d.zodiac + '<br>命宫:' + d.soul_branch + ' 身宫:' + d.body_branch + '<br>阳历:' + d.solar_date + '<br>农历:' + d.lunar_date + '
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
+  h += '
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
+  h += '<div id="interpPanel">解读加载中...
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
   document.getElementById("main").innerHTML = h;
   loadInterp(d);
 }
@@ -162,7 +612,37 @@ function loadInterp(d) {
   .then(function(r){ return r.json(); })
   .then(function(j){
     if (!j.success) {
-      document.getElementById("interpPanel").innerHTML = '<div class="error">解读失败</div>';
+      document.getElementById("interpPanel").innerHTML = '<div class="error">解读失败
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
       return;
     }
     var ip = j.interpretation;
@@ -170,7 +650,37 @@ function loadInterp(d) {
     if (ip.palace_interps && ip.palace_interps.length > 0) {
       for (var i = 0; i < ip.palace_interps.length; i++) {
         var pi = ip.palace_interps[i];
-        h += '<div style="background:#1a1410;padding:10px;margin:5px 0;border-radius:4px"><b>' + pi.title + '</b><br>' + pi.content.replace(/\n/g, '<br>') + '</div>';
+        h += '<div style="background:#1a1410;padding:10px;margin:5px 0;border-radius:4px"><b>' + pi.title + '</b><br>' + pi.content.replace(/\n/g, '<br>') + '
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
       }
     }
     if (ip.four_hua && ip.four_hua.length > 0) {
@@ -178,20 +688,170 @@ function loadInterp(d) {
       for (var i = 0; i < ip.four_hua.length; i++) {
         h += '<span class="tag"><b>' + ip.four_hua[i].type + '</b> ' + ip.four_hua[i].star + '</span> ';
       }
-      h += '</div>';
+      h += '
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
     }
     if (ip.patterns && ip.patterns.length > 0) {
       h += '<div class="sec"><h3>格局</h3>';
       for (var i = 0; i < ip.patterns.length; i++) {
-        h += '<div style="margin:5px 0"><b>' + ip.patterns[i].name + '</b>: ' + ip.patterns[i].content + '</div>';
+        h += '<div style="margin:5px 0"><b>' + ip.patterns[i].name + '</b>: ' + ip.patterns[i].content + '
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
       }
-      h += '</div>';
+      h += '
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
     }
-    h += '</div>';
+    h += '
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
     document.getElementById("interpPanel").innerHTML = h;
   })
   .catch(function(e){
-    document.getElementById("interpPanel").innerHTML = '<div class="error">解读加载失败</div>';
+    document.getElementById("interpPanel").innerHTML = '<div class="error">解读加载失败
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
   });
 }
 
@@ -213,8 +873,98 @@ function showModal(pn) {
     }
     h += '</p>';
   }
-  h += '<div id="dbContent">加载中...</div>';
-  h += '</div></div>';
+  h += '<div id="dbContent">加载中...
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
+  h += '
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
   var div = document.createElement("div");
   div.innerHTML = h;
   document.body.appendChild(div);
@@ -269,7 +1019,37 @@ function showModal(pn) {
   // 先显示加载中的占位
   var loadingHTML = '';
   for (var i = 0; i < starList.length; i++) {
-    loadingHTML += '<div class="db" id="db' + i + '">加载中...</div>';
+    loadingHTML += '<div class="db" id="db' + i + '">加载中...
+</div>
+<div class="side" id="featureSide" style="margin-top:20px">
+<div style="border-top:1px solid #4a3c2a;padding-top:15px">
+<h3 style="color:#c9a227;font-size:1em;margin-bottom:10px">⚙️ 拓展功能</h3>
+
+<label>名人命盘</label>
+<select id="famousList" onchange="loadFamous()">
+<option value="">— 选择名人 —</option>
+</select>
+
+<label>流年查询</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="fortuneYear" value="2026" style="flex:2">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="queryFortune()">查询</button>
+</div>
+<div id="fortuneResult" style="font-size:0.85em;color:#aaa;margin-top:5px"></div>
+
+<label>经纬度校正（可选）</label>
+<div style="display:flex;gap:4px">
+<input type="number" id="lat" placeholder="纬度" value="" style="flex:1">
+<input type="number" id="lng" placeholder="经度" value="" style="flex:1">
+</div>
+
+<div style="display:flex;gap:4px;margin-top:10px">
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="exportJSON()">📥 导出JSON</button>
+<button class="btn" style="flex:1;padding:6px;font-size:0.9em" onclick="saveToHistory()">💾 收藏</button>
+</div>
+<div id="historyPanel" style="font-size:0.8em;color:#888;margin-top:10px;max-height:200px;overflow-y:auto"></div>
+</div>
+</div>';
   }
   var dbEl = document.getElementById("dbContent");
   if (dbEl) dbEl.innerHTML = loadingHTML;
@@ -302,6 +1082,115 @@ document.addEventListener("DOMContentLoaded", function() {
   });
   document.getElementById("doBtn").onclick = doChart;
 });
+
+// 加载名人列表
+function loadFamous() {
+  fetch("/api/famous").then(function(r){return r.json()}).then(function(j){
+    if(!j.success)return;
+    var sel=document.getElementById("famousList");
+    sel.innerHTML='<option value="">— 选择名人 —</option>';
+    var cats={};
+    for(var i=0;i<j.data.length;i++){var p=j.data[i];if(!cats[p.cat])cats[p.cat]=[];cats[p.cat].push(p);}
+    for(var cat in cats){
+      var opt=document.createElement("optgroup");opt.label=cat;
+      for(var i=0;i<cats[cat].length;i++){
+        var o=document.createElement("option");o.value=cats[cat][i].id;o.textContent=cats[cat][i].name+" - "+cats[cat][i].desc;
+        opt.appendChild(o);
+      }
+      sel.appendChild(opt);
+    }
+  });
+}
+function loadFamous(){
+  fetch("/api/famous").then(function(r){return r.json()}).then(function(j){
+    if(!j.success||!j.data)return;
+    var sel=document.getElementById("famousList");
+    sel.innerHTML='<option value="">— 选择名人 —</option>';
+    var cats={};
+    for(var i=0;i<j.data.length;i++){if(!cats[j.data[i].cat])cats[j.data[i].cat]=[];cats[j.data[i].cat].push(j.data[i]);}
+    for(var c in cats){
+      var g=document.createElement("optgroup");g.label=c;
+      for(var i=0;i<cats[c].length;i++){
+        var o=document.createElement("option");o.value=cats[c][i].y+","+cats[c][i].m+","+cats[c][i].d+","+cats[c][i].h+","+cats[c][i].g;o.textContent=cats[c][i].name+" - "+cats[c][i].desc;
+        g.appendChild(o);
+      }
+      sel.appendChild(g);
+    }
+  });
+  setTimeout(function(){
+    var sel=document.getElementById("famousList");
+    sel.onchange=function(){
+      var v=sel.value;if(!v)return;
+      var parts=v.split(",");
+      if(parts.length==5){
+        document.getElementById("bt").value="solar";
+        document.getElementById("yr").value=parts[0];
+        document.getElementById("mo").value=parts[1];
+        document.getElementById("dy").value=parts[2];
+        document.getElementById("hr").value=parts[3];
+        document.getElementById("gd").value=parts[4]=="女"?"女":"男";
+        doChart();
+      }
+    };
+  },500);
+}
+
+// 流年查询
+function queryFortune(){
+  var y=parseInt(document.getElementById("fortuneYear").value);
+  if(!y||!gChart){document.getElementById("fortuneResult").textContent="请先排盘";return;}
+  fetch("/api/fortune",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chart_data:gChart,year:y})})
+  .then(function(r){return r.json()}).then(function(j){
+    if(!j.success){document.getElementById("fortuneResult").textContent="失败:"+j.error;return;}
+    var txt=y+"年运限:\n";
+    if(j.decade&&!j.decade.error)txt+="大限:"+j.decade.age_range+"("+j.decade.palace+")\n";
+    if(j.yearly&&!j.yearly.error)txt+="流年:"+j.yearly.age+"岁("+j.yearly.palace+")";
+    document.getElementById("fortuneResult").textContent=txt;
+  }).catch(function(e){
+    document.getElementById("fortuneResult").textContent="失败:"+e.message;
+  });
+}
+
+// 导出 JSON
+function exportJSON(){
+  if(!gChart){alert("请先排盘");return;}
+  var blob=new Blob([JSON.stringify(gChart,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download= gChart.zodiac+"年_"+gChart.solar_date+"_命盘.json";
+  a.click();
+}
+
+// 收藏到历史
+function saveToHistory(){
+  if(!gChart){alert("请先排盘");return;}
+  var history=JSON.parse(localStorage.getItem("zwHistory")||"[]");
+  history.push({time:new Date().toLocaleString(),date:gChart.solar_date,name:document.getElementById("yr").value+"-"+document.getElementById("mo").value+"-"+document.getElementById("dy").value,data:gChart});
+  if(history.length>20)history=history.slice(-20);
+  localStorage.setItem("zwHistory",JSON.stringify(history));
+  showHistory();
+}
+
+function showHistory(){
+  var history=JSON.parse(localStorage.getItem("zwHistory")||"[]");
+  var h='';
+  for(var i=history.length-1;i>=0;i--){
+    var hh=history[i];
+    h+='<div style="cursor:pointer;padding:3px;border-bottom:1px solid #333" onclick="loadFromHistory('+i+')">'+hh.time+' '+hh.date+'</div>';
+  }
+  document.getElementById("historyPanel").innerHTML=h||'<div>暂无收藏</div>';
+}
+
+function loadFromHistory(idx){
+  var history=JSON.parse(localStorage.getItem("zwHistory")||"[]");
+  if(!history[idx])return;
+  gChart=history[idx].data;
+  renderChart(gChart);
+}
+
+// 页面加载后执行
+setTimeout(loadFamous,100);
+setTimeout(showHistory,200);
 </script>
 </body>
 </html>

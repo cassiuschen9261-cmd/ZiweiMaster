@@ -195,3 +195,83 @@ if __name__ == "__main__":
     print("访问: http://localhost:5000")
     print("=" * 50)
     app.run(host="0.0.0.0", port=5000, debug=True)
+
+
+# ====================================
+# 名人命盘库
+# ====================================
+try:
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "seed", "famous.json"), "r", encoding="utf-8") as f:
+        _famous_data = json.load(f)
+except:
+    _famous_data = []
+
+@app.route("/api/famous", methods=["GET"])
+def api_famous():
+    """名人列表"""
+    cat = request.args.get("category", "")
+    if cat:
+        return jsonify({"success": True, "data": [p for p in _famous_data if p["cat"] == cat]})
+    return jsonify({"success": True, "data": _famous_data})
+
+@app.route("/api/famous/categories", methods=["GET"])
+def api_famous_categories():
+    cats = sorted(set(p["cat"] for p in _famous_data))
+    return jsonify({"success": True, "data": cats})
+
+# ====================================
+# 流年/大限 API
+# ====================================
+@app.route("/api/fortune", methods=["POST"])
+def api_fortune():
+    """获取运限信息（流年、大限、小限）"""
+    data = request.get_json()
+    chart_data = data.get("chart_data", {})
+    fortune_year = data.get("year", 0)
+    
+    if not chart_data.get("raw"):
+        return jsonify({"success": False, "error": "需要原始排盘数据"})
+    
+    try:
+        raw = chart_data["raw"]
+        # 从 raw 重建 astrolabe
+        astro = iztro_py.astro.FunctionalAstrolabe(**raw)
+        result = {"success": True, "year": fortune_year}
+        
+        # 大限
+        try:
+            decade = astro.decade_fortune(fortune_year)
+            result["decade"] = {
+                "age_range": decade.age_range if hasattr(decade, 'age_range') else str(decade),
+                "palace": decade.palace.translate_name() if hasattr(decade, 'palace') else str(decade),
+            }
+        except:
+            result["decade"] = {"error": "大限计算失败"}
+        
+        # 流年
+        try:
+            yearly = astro.yearly_fortune(fortune_year)
+            result["yearly"] = {
+                "age": yearly.age if hasattr(yearly, 'age') else str(yearly),
+                "palace": yearly.palace.translate_name() if hasattr(yearly, 'palace') else str(yearly),
+            }
+        except:
+            result["yearly"] = {"error": "流年计算失败"}
+        
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)})
+
+# ====================================
+# 命盘导出 JSON
+# ====================================
+@app.route("/api/export", methods=["POST"])
+def api_export():
+    data = request.get_json()
+    chart_data = data.get("chart_data", {})
+    format_type = data.get("format", "json")
+    
+    if format_type == "json":
+        return jsonify({"success": True, "data": chart_data, "format": "json"})
+    
+    return jsonify({"success": False, "error": f"Unsupported format: {format_type}"})
