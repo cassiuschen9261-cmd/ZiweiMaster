@@ -9,12 +9,15 @@ _B = {'ziEarthly':'子','chouEarthly':'丑','yinEarthly':'寅','maoEarthly':'卯
 def _t(k):
     return _S.get(k) or _B.get(k) or k
 
-import ephem
-from datetime import datetime, timedelta
+# ephem 用于真太阳时计算
 import math
 
 def calc_true_solar_time(year, month, day, hour, minute, longitude):
     """用 ephem 计算真太阳时"""
+    try:
+        import ephem
+    except ImportError:
+        return None, None, None
     try:
         # 创建 Observer
         obs = ephem.Observer()

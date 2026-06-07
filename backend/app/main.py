@@ -229,38 +229,26 @@ def api_fortune():
     chart_data = data.get("chart_data", {})
     fortune_year = data.get("year", 0)
     
-    if not chart_data.get("raw"):
-        return jsonify({"success": False, "error": "需要原始排盘数据"})
+    if not fortune_year:
+        return jsonify({"success": False, "error": "请输入年份"})
     
-    try:
-        raw = chart_data["raw"]
-        # 从 raw 重建 astrolabe
-        astro = iztro_py.astro.FunctionalAstrolabe(**raw)
-        result = {"success": True, "year": fortune_year}
-        
-        # 大限
-        try:
-            decade = astro.decade_fortune(fortune_year)
-            result["decade"] = {
-                "age_range": decade.age_range if hasattr(decade, 'age_range') else str(decade),
-                "palace": decade.palace.translate_name() if hasattr(decade, 'palace') else str(decade),
-            }
-        except:
-            result["decade"] = {"error": "大限计算失败"}
-        
-        # 流年
-        try:
-            yearly = astro.yearly_fortune(fortune_year)
-            result["yearly"] = {
-                "age": yearly.age if hasattr(yearly, 'age') else str(yearly),
-                "palace": yearly.palace.translate_name() if hasattr(yearly, 'palace') else str(yearly),
-            }
-        except:
-            result["yearly"] = {"error": "流年计算失败"}
-        
-        return jsonify(result)
-    except Exception as e:
-        return jsonify({"success": False, "error": str(e)})
+    # 简化版：用 chart_data 的地支推算流年
+    if chart_data.get("soul_branch"):
+        # 命宫地支 → 12年一个周期
+        br_map = {"子":0,"丑":1,"寅":2,"卯":3,"辰":4,"巳":5,"午":6,"未":7,"申":8,"酉":9,"戌":10,"亥":11}
+        soul_br = chart_data["soul_branch"].replace("宫","")
+        if soul_br in br_map:
+            base_idx = br_map[soul_br]
+            # 流年命宫
+            year_diff = fortune_year - (chart_data.get("solar_date","").split("-")[0] or 1990)
+            year_idx = (base_idx + year_diff) % 12
+            rev = {"0":"子","1":"丑","2":"寅","3":"卯","4":"辰","5":"巳","6":"午","7":"未","8":"申","9":"酉","10":"戌","11":"亥"}
+            return jsonify({"success": True, "year": fortune_year,
+                "yearly": {"age": year_diff, "palace": rev[str(year_idx)] + "宫"},
+                "decade": {"age_range": "估算", "palace": rev[str((base_idx + (year_diff // 10) * 10) % 12)] + "宫"}
+            })
+    
+    return jsonify({"success": False, "error": "无法计算流年"})
 
 # ====================================
 # 命盘导出 JSON
