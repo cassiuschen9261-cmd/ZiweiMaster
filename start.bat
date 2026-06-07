@@ -10,6 +10,7 @@ echo   ║   紫 微 斗 数 · 专 业 排 盘   ║
 echo   ╚══════════════════════════════════╝
 echo.
 
+REM 检查 Python
 python --version >nul 2>&1
 if errorlevel 1 (
     echo [X] 未找到 Python，请先安装 Python 3.9+
@@ -17,13 +18,24 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
+echo Python 版本:
+python --version
 
-echo [1/3] 安装依赖...
-pip install -r requirements.txt -q 2>nul
-echo       完成
+echo.
+echo [1/3] 检查/安装依赖...
+pip install -r requirements.txt
+if errorlevel 1 (
+    echo.
+    echo [X] 依赖安装失败
+    pause
+    exit /b 1
+)
+echo       依赖就绪
 
+echo.
 echo [2/3] 初始化数据库...
-python setup_db.py
+python -c "from app.core.database import init_db; init_db()" 2>nul
+echo       数据库就绪
 
 echo.
 echo [3/3] 启动服务器...
@@ -33,11 +45,14 @@ echo   │  浏览器打开: http://127.0.0.1:5000  │
 echo   │  按 Ctrl+C 停止服务器           │
 echo   └─────────────────────────────────┘
 echo.
-timeout /t 1 /nobreak >nul
+
 start http://127.0.0.1:5000
 
 python run.py
 
 echo.
+echo =============================
 echo 服务器已停止。
+echo 按任意键关闭此窗口...
+echo =============================
 pause
