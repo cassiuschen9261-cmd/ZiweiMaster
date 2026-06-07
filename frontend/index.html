@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>紫微斗数</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei",sans-serif;background:#1a1410;color:#e8dcc4;padding:20px}
+h1{text-align:center;color:#c9a227;letter-spacing:0.3em;padding:20px}
+.box{max-width:1200px;margin:0 auto;display:flex;gap:20px;flex-wrap:wrap}
+.side{width:280px;background:#2a2018;border:1px solid #4a3c2a;border-radius:8px;padding:20px}
+.main{flex:1;min-width:400px;background:#2a2018;border:1px solid #4a3c2a;border-radius:8px;padding:20px}
+label{display:block;color:#c9a227;margin:10px 0 4px;font-size:0.9em}
+input,select{width:100%;padding:8px;background:#1a1410;border:1px solid #4a3c2a;color:#e8dcc4;border-radius:4px;font-size:1em}
+.btn{width:100%;padding:12px;margin-top:15px;background:#8b2500;color:#c9a227;border:1px solid #c9a227;border-radius:4px;font-size:1.1em;cursor:pointer;letter-spacing:0.2em}
+.btn:hover{background:#a03000}
+.btn:disabled{opacity:0.5}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;max-width:800px;margin:0 auto 20px;background:#4a3c2a}
+.cell{background:#1a1410;border:1px solid #4a3c2a;min-height:110px;padding:8px;font-size:0.8em;cursor:pointer}
+.cell:hover{outline:2px solid #c9a227}
+.cell .hd{display:flex;justify-content:space-between;border-bottom:1px solid #4a3c2a;padding-bottom:3px;margin-bottom:5px}
+.cell .nm{color:#c9a227;font-weight:bold}
+.st{display:inline-block;margin:1px 2px;padding:1px 3px;border-radius:2px;font-size:0.85em}
+.st.mj{color:#fc0;font-weight:bold}
+.st.mn{color:#8cf}
+.st.lu{background:#800;color:#fff}
+.st.qu{background:#060;color:#fff}
+.st.ke{background:#008;color:#fff}
+.st.ji{background:#333;color:#f66}
+.center{grid-column:2/span 2;grid-row:2/span 2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:15px;background:#2a2018}
+.center .fe{font-size:1.5em;color:#c9a227;margin-bottom:10px}
+.title{color:#c9a227;font-size:1.2em;text-align:center;margin-bottom:15px}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:999;display:flex;align-items:center;justify-content:center}
+.modal-box{background:#2a2018;border:2px solid #c9a227;border-radius:8px;max-width:700px;max-height:85vh;overflow-y:auto;padding:25px;margin:20px;width:90%}
+.modal-box h2{color:#c9a227;margin-bottom:15px}
+.close{float:right;background:none;border:none;color:#c9a227;font-size:1.5em;cursor:pointer}
+.db{border-left:3px solid #c9a227;padding:8px 15px;margin:10px 0;background:#1a1410;white-space:pre-wrap;line-height:1.9}
+.tag{display:inline-block;margin:2px 4px;padding:2px 6px;background:rgba(201,162,39,0.15);border:1px solid #c9a227;border-radius:3px}
+.loading{text-align:center;padding:50px;color:#888}
+.sec{background:#1a1410;border-radius:6px;padding:15px;margin-bottom:15px}
+.sec h3{color:#c9a227;margin-bottom:8px}
+.error{color:#f66;padding:15px;background:rgba(139,0,0,0.2);border-radius:6px}
+</style>
+</head>
+<body>
+<h1>紫微斗数 专业排盘系统</h1>
+<div class="box">
+<div class="side">
+<label>历法</label><select id="bt"><option value="solar">阳历（公历）</option><option value="lunar">农历（阴历）</option></select>
+<label id="lblYr">出生年（公元）</label><input type="number" id="yr" value="1990">
+<label id="lblMo">月</label><input type="number" id="mo" value="1" min="1" max="12">
+<label id="lblDy">日</label><input type="number" id="dy" value="1" min="1" max="31">
+<div style="font-size:0.75em;color:#888;margin-top:4px" id="dateHint">阳历日期，如 1990-1-1</div>
+<label>时辰</label><select id="hr"><option value="0">早子</option><option value="1">丑</option><option value="2">寅</option><option value="3">卯</option><option value="4">辰</option><option value="5">巳</option><option value="6" selected>午</option><option value="7">未</option><option value="8">申</option><option value="9">酉</option><option value="10">戌</option><option value="11">亥</option><option value="12">晚子</option></select>
+<label>性别</label><select id="gd"><option value="男">男</option><option value="女">女</option></select>
+<button class="btn" id="doBtn">排出命盘</button>
+</div>
+<div class="main" id="main"><div class="loading">请填写后点击"排出命盘"</div></div>
+</div>
+
+<script>
+// 全局状态
+var gChart = null;
+
+// 12地支固定位置 (4x4 宫格)
+var POS = {
+  si:[0,0], wu:[0,1], hai:[0,2], wei:[0,3],
+  chen:[1,0], shen:[1,3],
+  mao:[2,0], you:[2,3],
+  yin:[3,0], chou:[3,1], xu:[3,2], zi:[3,3]
+};
+var BRANCH_CN = {zi:"子",chou:"丑",yin:"寅",mao:"卯",chen:"辰",si:"巳",wu:"午",wei:"未",shen:"申",you:"酉",xu:"戌",hai:"亥"};
+
+// 排盘函数
+function doChart() {
+  var btn = document.getElementById("doBtn");
+  btn.disabled = true;
+  btn.textContent = "排盘中...";
+  document.getElementById("main").innerHTML = '<div class="loading">正在排盘...</div>';
+
+  var data = {
+    birth_type: document.getElementById("bt").value,
+    year: parseInt(document.getElementById("yr").value),
+    month: parseInt(document.getElementById("mo").value),
+    day: parseInt(document.getElementById("dy").value),
+    hour: parseInt(document.getElementById("hr").value),
+    gender: document.getElementById("gd").value
+  };
+
+  fetch("/api/chart", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(j){
+    if (!j.success) throw new Error(j.error || "排盘失败");
+    gChart = j;
+    renderChart(j);
+  })
+  .catch(function(e){
+    document.getElementById("main").innerHTML = '<div class="error">错误:' + e.message + '</div>';
+  })
+  .then(function(){
+    btn.disabled = false;
+    btn.textContent = "排出命盘";
+  });
+}
+
+// 渲染盘面
+function renderChart(d) {
+  var h = '<div class="title">' + d.zodiac + '年 · ' + d.five_elements + ' · ' + d.solar_date + '</div>';
+  h += '<div class="grid">';
+
+  // 构造宫位查找表
+  var map = {};
+  for (var i = 0; i < d.palaces.length; i++) {
+    map[d.palaces[i].branch] = d.palaces[i];
+  }
+
+  // 渲染12地支
+  var branches = ["si","wu","hai","wei","chen","shen","mao","you","yin","chou","xu","zi"];
+  for (var k = 0; k < branches.length; k++) {
+    var key = branches[k];
+    var pos = POS[key];
+    if (!pos) continue;
+    var p = map[BRANCH_CN[key]];
+    if (!p) continue;
+
+    h += '<div class="cell" style="grid-row:' + (pos[0]+1) + ';grid-column:' + (pos[1]+1) + '" data-palace="' + p.name + '">';
+    h += '<div class="hd"><span class="nm">' + p.name + '</span><span>' + p.branch + '</span></div>';
+    for (var i = 0; i < (p.major_stars||[]).length; i++) {
+      var s = p.major_stars[i];
+      var sc = 'st mj';
+      if (s.mutagen == "禄") sc += ' lu';
+      if (s.mutagen == "权") sc += ' qu';
+      if (s.mutagen == "科") sc += ' ke';
+      if (s.mutagen == "忌") sc += ' ji';
+      h += '<span class="' + sc + '">' + s.name + (s.brightness ? '(' + s.brightness + ')' : '') + '</span>';
+    }
+    for (var i = 0; i < (p.minor_stars||[]).length; i++) {
+      h += '<span class="st mn">' + p.minor_stars[i].name + '</span>';
+    }
+    h += '</div>';
+  }
+
+  h += '<div class="center"><div class="fe">' + d.five_elements + '</div><div>生肖:' + d.zodiac + '<br>命宫:' + d.soul_branch + ' 身宫:' + d.body_branch + '<br>阳历:' + d.solar_date + '<br>农历:' + d.lunar_date + '</div></div>';
+  h += '</div>';
+  h += '<div id="interpPanel">解读加载中...</div>';
+  document.getElementById("main").innerHTML = h;
+  loadInterp(d);
+}
+
+// 加载解读
+function loadInterp(d) {
+  fetch("/api/interpret", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({chart_data: d})
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(j){
+    if (!j.success) {
+      document.getElementById("interpPanel").innerHTML = '<div class="error">解读失败</div>';
+      return;
+    }
+    var ip = j.interpretation;
+    var h = '<div class="sec"><h3>命盘解读</h3>';
+    if (ip.palace_interps && ip.palace_interps.length > 0) {
+      for (var i = 0; i < ip.palace_interps.length; i++) {
+        var pi = ip.palace_interps[i];
+        h += '<div style="background:#1a1410;padding:10px;margin:5px 0;border-radius:4px"><b>' + pi.title + '</b><br>' + pi.content.replace(/\n/g, '<br>') + '</div>';
+      }
+    }
+    if (ip.four_hua && ip.four_hua.length > 0) {
+      h += '<div class="sec"><h3>生年四化</h3>';
+      for (var i = 0; i < ip.four_hua.length; i++) {
+        h += '<span class="tag"><b>' + ip.four_hua[i].type + '</b> ' + ip.four_hua[i].star + '</span> ';
+      }
+      h += '</div>';
+    }
+    if (ip.patterns && ip.patterns.length > 0) {
+      h += '<div class="sec"><h3>格局</h3>';
+      for (var i = 0; i < ip.patterns.length; i++) {
+        h += '<div style="margin:5px 0"><b>' + ip.patterns[i].name + '</b>: ' + ip.patterns[i].content + '</div>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+    document.getElementById("interpPanel").innerHTML = h;
+  })
+  .catch(function(e){
+    document.getElementById("interpPanel").innerHTML = '<div class="error">解读加载失败</div>';
+  });
+}
+
+// 显示宫位详情
+function showModal(pn) {
+  if (!gChart || !gChart.palaces) return;
+  var p = null;
+  for (var i = 0; i < gChart.palaces.length; i++) {
+    if (gChart.palaces[i].name == pn) { p = gChart.palaces[i]; break; }
+  }
+  if (!p) return;
+
+  var h = '<div class="modal" id="modal"><div class="modal-box"><button class="close" onclick="closeModal()">×</button>';
+  h += '<h2>' + pn + ' · ' + p.branch + '宫</h2>';
+  if (p.major_stars && p.major_stars.length > 0) {
+    h += '<p><b>主星:</b> ';
+    for (var i = 0; i < p.major_stars.length; i++) {
+      h += '<span class="tag">' + p.major_stars[i].name + '</span> ';
+    }
+    h += '</p>';
+  }
+  h += '<div id="dbContent">加载中...</div>';
+  h += '</div></div>';
+  var div = document.createElement("div");
+  div.innerHTML = h;
+  document.body.appendChild(div);
+
+  var stars = p.major_stars || [];
+  if (stars.length == 0) {
+    document.getElementById("dbContent").innerHTML = '<p>此宫无主星</p>';
+    return;
+  }
+
+  var starList = [];
+  for (var i = 0; i < stars.length; i++) {
+    starList.push({name: stars[i].name, palace: pn});
+  }
+  var counter = 0;
+  var total = starList.length;
+  function loadOne(index) {
+    if (index >= starList.length) return;
+    var item = starList[index];
+    var url = "/api/interpret_db/" + item.name + "/" + item.palace;
+    fetch(url)
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        counter++;
+        if (j && j.success && j.content) {
+          var el = document.getElementById("db" + index);
+          if (el) el.innerHTML = j.content.replace(/\n/g, '<br>');
+        } else {
+          var el = document.getElementById("db" + index);
+          if (el) el.innerHTML = '(暂无详细解读)';
+        }
+        if (counter >= total) {
+          var db = document.getElementById("dbContent");
+          if (db && !db.textContent.trim()) {
+            db.innerHTML = '<p>暂无数据库解读</p>';
+          }
+        }
+      })
+      .catch(function(e){
+        counter++;
+        var el = document.getElementById("db" + index);
+        if (el) el.innerHTML = '(加载失败)';
+        if (counter >= total) {
+          var db = document.getElementById("dbContent");
+          if (db && !db.textContent.trim()) {
+            db.innerHTML = '<p>数据库不可用</p>';
+          }
+        }
+      });
+    loadOne(index + 1);
+  }
+  // 先显示加载中的占位
+  var loadingHTML = '';
+  for (var i = 0; i < starList.length; i++) {
+    loadingHTML += '<div class="db" id="db' + i + '">加载中...</div>';
+  }
+  var dbEl = document.getElementById("dbContent");
+  if (dbEl) dbEl.innerHTML = loadingHTML;
+  loadOne(0);
+}
+
+function closeModal() {
+  var m = document.getElementById("modal");
+  if (m) m.remove();
+}
+
+// 页面加载后绑定事件
+document.addEventListener("DOMContentLoaded", function() {
+  // 历法切换：动态改标签和提示
+  var btSel = document.getElementById("bt");
+  btSel.addEventListener("change", function() {
+    var isSolar = this.value === "solar";
+    document.getElementById("lblYr").textContent = isSolar ? "出生年（公元）" : "出生年（农历）";
+    document.getElementById("dateHint").textContent = isSolar ? "阳历日期，如 1990-1-1" : "农历日期，如 1990-正月初一，输入数字即可";
+  });
+  // 事件委托：点击宫位格子弹出详情
+  document.addEventListener("click", function(e) {
+    var cell = e.target;
+    while (cell && !cell.classList.contains("cell")) {
+      cell = cell.parentElement;
+    }
+    if (cell && cell.dataset.palace) {
+      showModal(cell.dataset.palace);
+    }
+  });
+  document.getElementById("doBtn").onclick = doChart;
+});
+</script>
+</body>
+</html>
