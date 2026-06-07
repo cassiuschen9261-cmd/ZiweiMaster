@@ -87,6 +87,7 @@ hr{border-color:#4a3c2a;margin:10px 0}
     <button class="btn" id="btn_save" style="flex:1;padding:6px;font-size:14px;letter-spacing:0">💾收藏</button>
   </div>
   <div id="history" style="font-size:12px;color:#666;margin-top:8px;max-height:130px;overflow-y:auto"></div>
+<button class="btn" id="btn_diag" style="margin-top:5px;font-size:12px;letter-spacing:0">🔍 诊断API</button>
 </div>
 <div class="main" id="main"><div class="loading">填写信息后点"排出命盘"<br>可选名人快速体验</div></div>
 </div>
@@ -104,6 +105,7 @@ id("btn_go", doChart);
 id("btn_ft", queryFortune);
 id("btn_exp", exportChart);
 id("btn_save", saveChart);
+id("btn_diag", diagAPI);
 
 // ---- 排盘核心 ----
 function doChart() {
@@ -410,6 +412,31 @@ function loadFamous() {
 // ---- 初始化 ----
 showHistory();
 loadFamous();
+
+// 诊断
+function diagAPI() {
+  var results = [];
+  function test(name, promise) {
+    return promise.then(function(r){ return r.json(); }).then(function(j){
+      results.push(name + ": " + (j.success ? "OK" : "FAIL"));
+    }).catch(function(e){ results.push(name + ": ERROR " + e.message); });
+  }
+  var tests = [
+    test("GET /api/famous", fetch("/api/famous")),
+    test("POST /api/chart", fetch("/api/chart", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({birth_type:"solar",year:1990,month:1,day:1,hour:6,gender:"男"})})),
+  ];
+  Promise.all(tests).then(function(){
+    var div = document.createElement("div");
+    div.className = "modal";
+    div.onclick = function(){ document.body.removeChild(div); };
+    div.innerHTML = '<div class="modal-box" onclick="event.stopPropagation()">' +
+      '<button class="x" onclick="document.body.removeChild(this.parentElement.parentElement)">x</button>' +
+      '<h2>API 诊断结果</h2>' +
+      results.map(function(r){ return '<p>' + r + '</p>'; }).join("") +
+      '</div>';
+    document.body.appendChild(div);
+  });
+}
 </script>
 </body>
 </html>
