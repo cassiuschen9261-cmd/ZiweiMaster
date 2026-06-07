@@ -37,7 +37,7 @@ def api_create_chart():
     if not all([year, month, day]):
         return jsonify({"success": False, "error": "缺少出生日期"}), 400
     
-    result = create_chart(birth_type, year, month, day, hour, gender)
+    result = create_chart(birth_type, year, month, day, hour, gender, latitude, longitude, mode)
     return jsonify(result)
 
 @app.route("/api/chart/<int:chart_id>", methods=["GET"])
